@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Goodsir — Better Chocolate for Everyone</title>
+  <meta name="description" content="Goodsir offers premium semi-elaborated chocolate and cocoa products. Single-origin Colombian cacao, ethically sourced through agroforestry. Eat Goodsir.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ========================================
+       GOODSIR COLOR SYSTEM
+       Extracted from bar label artwork
+       ======================================== */
+    :root {
+      /* Primary palette — from the three bar labels */
+      --burgundy:     #881b1d;
+      --burgundy-dark:#6b1415;
+      --red:          #d93607;
+      --red-light:    #e84a1f;
+      --orange:       #f67d09;
+      --orange-light: #f89a3a;
+
+      /* Neutrals */
+      --cream:        #fef1dc;
+      --cream-light:  #fef8ee;
+      --cream-dark:   #f5e0c0;
+      --brown-dark:   #2a1810;
+      --brown:        #4a2c1a;
+      --brown-medium: #6b3d22;
+
+      /* Functional */
+      --text-dark:    #1a0e08;
+      --text-body:    #3d2518;
+      --text-muted:   #7a5c4a;
+      --bg-light:     #fffcf7;
+      --bg-section:   #fdf5ea;
+
+      /* Spacing */
+      --space-xs: 0.5rem;
+      --space-sm: 1rem;
+      --space-md: 2rem;
+      --space-lg: 4rem;
+      --space-xl: 6rem;
+      --space-2xl: 8rem;
+    }
+
+    /* ========================================
+       RESET & BASE
+       ======================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-body);
+      background: var(--bg-light);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'DM Serif Display', Georgia, serif;
+      color: var(--text-dark);
+      line-height: 1.2;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-md);
+    }
+
+    /* ========================================
+       NAVIGATION
+       ======================================== */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(26, 14, 8, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(254, 241, 220, 0.08);
+    }
+
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+    }
+
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      color: var(--cream);
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: var(--space-md);
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--cream-dark);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--orange); }
+
+    .nav-cta {
+      background: var(--burgundy);
+      color: var(--cream) !important;
+      padding: 0.6rem 1.4rem;
+      border-radius: 6px;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--red) !important; }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--cream);
+      margin: 5px 0;
+      transition: 0.3s;
+    }
+
+    /* ========================================
+       HERO
+       ======================================== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: var(--burgundy);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      right: -20%;
+      width: 80%;
+      height: 150%;
+      background: radial-gradient(ellipse, var(--red) 0%, transparent 70%);
+      opacity: 0.3;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -20%;
+      left: -10%;
+      width: 60%;
+      height: 80%;
+      background: radial-gradient(ellipse, var(--burgundy-dark) 0%, transparent 70%);
+      opacity: 0.5;
+    }
+
+    .hero .container {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+      align-items: center;
+      padding-top: 72px;
+    }
+
+    .hero-content { max-width: 560px; }
+
+    .hero-tagline {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--orange);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-sm);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+      color: var(--cream);
+      margin-bottom: var(--space-md);
+      line-height: 1.05;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--orange-light);
+    }
+
+    .hero-text {
+      font-size: 1.15rem;
+      color: var(--cream-dark);
+      line-height: 1.8;
+      margin-bottom: var(--space-lg);
+      max-width: 480px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--orange);
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      transition: all 0.25s;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-cta:hover {
+      background: var(--orange-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(246, 125, 9, 0.3);
+    }
+
+    .hero-cta svg {
+      width: 20px;
+      height: 20px;
+      transition: transform 0.25s;
+    }
+
+    .hero-cta:hover svg { transform: translateX(4px); }
+
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-bars {
+      max-width: 520px;
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-bars:hover {
+      transform: scale(1.03) rotate(-1deg);
+    }
+
+    /* ========================================
+       BARS SHOWCASE
+       ======================================== */
+    .bars-showcase {
+      background: var(--cream);
+      padding: var(--space-2xl) 0;
+    }
+
+    .bars-showcase-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .bars-showcase-content .section-subtitle {
+      margin-bottom: var(--space-md);
+    }
+
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .bar-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .bar-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+
+    .bar-item strong {
+      display: block;
+      color: var(--text-dark);
+      font-size: 1rem;
+      margin-bottom: 2px;
+    }
+
+    .bar-item span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .bars-showcase-image img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 16px 48px rgba(74, 44, 26, 0.12);
+    }
+
+    @media (max-width: 1024px) {
+      .bars-showcase-inner { grid-template-columns: 1fr; }
+      .bars-showcase-image { order: -1; }
+    }
+
+    /* ========================================
+       SECTION SHARED
+       ======================================== */
+    section { padding: var(--space-2xl) 0; }
+
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: var(--space-sm);
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      margin-bottom: var(--space-sm);
+    }
+
+    .section-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      line-height: 1.8;
+    }
+
+    .section-header {
+      margin-bottom: var(--space-lg);
+    }
+
+    /* ========================================
+       PRODUCT CATALOG
+       ======================================== */
+    .products { background: var(--bg-section); }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: var(--space-md);
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(74, 44, 26, 0.06);
+      transition: all 0.3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(74, 44, 26, 0.1);
+    }
+
+    .product-card-header {
+      padding: 2.5rem 2rem 1.5rem;
+      position: relative;
+    }
+
+    .product-card-header.bg-burgundy { background: var(--burgundy); }
+    .product-card-header.bg-red { background: var(--red); }
+    .product-card-header.bg-orange { background: var(--orange); }
+    .product-card-header.bg-brown { background: var(--brown); }
+    .product-card-header.bg-brown-medium { background: var(--brown-medium); }
+    .product-card-header.bg-dark { background: var(--brown-dark); }
+
+    .product-category {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(254, 241, 220, 0.7);
+      margin-bottom: 0.5rem;
+    }
+
+    .product-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+
+    .product-origin {
+      font-size: 0.85rem;
+      color: rgba(254, 241, 220, 0.6);
+    }
+
+    .product-card-body {
+      padding: 1.5rem 2rem 2rem;
+    }
+
+    .product-description {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--text-body);
+      margin-bottom: 1.25rem;
+    }
+
+    .product-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .spec-tag {
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.35rem 0.75rem;
+      border-radius: 100px;
+      background: var(--bg-section);
+      color: var(--text-muted);
+    }
+
+    .product-formats {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      padding-top: 1rem;
+      border-top: 1px solid rgba(74, 44, 26, 0.08);
+    }
+
+    .product-formats strong {
+      color: var(--text-body);
+      font-weight: 600;
+    }
+
+    /* ========================================
+       ABOUT / STORY
+       ======================================== */
+    .about .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .about-content .section-title { margin-bottom: var(--space-md); }
+
+    .about-text {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: var(--text-body);
+    }
+
+    .about-text + .about-text { margin-top: var(--space-sm); }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+    }
+
+    .stat-card {
+      background: var(--cream);
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.5rem;
+      color: var(--burgundy);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ========================================
+       VALUES
+       ======================================== */
+    .values { background: var(--brown-dark); color: var(--cream); }
+
+    .values .section-label { color: var(--orange); }
+    .values .section-title { color: var(--cream); }
+    .values .section-subtitle { color: var(--cream-dark); }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-md);
+    }
+
+    .value-card {
+      padding: 2.5rem 2rem;
+      border-radius: 12px;
+      background: rgba(254, 241, 220, 0.04);
+      border: 1px solid rgba(254, 241, 220, 0.08);
+    }
+
+    .value-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--burgundy);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .value-icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--cream);
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .value-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      color: var(--cream);
+      margin-bottom: 0.75rem;
+    }
+
+    .value-text {
+      font-size: 0.92rem;
+      color: var(--cream-dark);
+      line-height: 1.7;
+    }
+
+    /* ========================================
+       CTA SECTION
+       ======================================== */
+    .cta-section {
+      background: var(--burgundy);
+      text-align: center;
+      padding: var(--space-xl) 0;
+    }
+
+    .cta-section .section-title {
+      color: var(--cream);
+      margin-bottom: var(--space-sm);
+    }
+
+    .cta-section p {
+      color: var(--cream-dark);
+      font-size: 1.1rem;
+      max-width: 500px;
+      margin: 0 auto var(--space-md);
+    }
+
+    .cta-form {
+      display: flex;
+      gap: 0.75rem;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .cta-form input {
+      flex: 1;
+      padding: 0.9rem 1.25rem;
+      border: 1px solid rgba(254, 241, 220, 0.2);
+      border-radius: 8px;
+      background: rgba(254, 241, 220, 0.08);
+      color: var(--cream);
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .cta-form input::placeholder { color: rgba(254, 241, 220, 0.4); }
+    .cta-form input:focus { border-color: var(--orange); }
+
+    .cta-form button {
+      padding: 0.9rem 1.75rem;
+      background: var(--orange);
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.25s;
+      white-space: nowrap;
+    }
+
+    .cta-form button:hover {
+      background: var(--orange-light);
+      transform: translateY(-1px);
+    }
+
+    /* ========================================
+       FOOTER
+       ======================================== */
+    footer {
+      background: var(--text-dark);
+      color: var(--cream-dark);
+      padding: var(--space-lg) 0 var(--space-md);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    .footer-brand .nav-logo {
+      display: inline-block;
+      margin-bottom: var(--space-sm);
+      font-size: 1.8rem;
+    }
+
+    .footer-tagline {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cream-dark);
+      margin-bottom: 1rem;
+    }
+
+    .footer-col ul { list-style: none; }
+
+    .footer-col li + li { margin-top: 0.6rem; }
+
+    .footer-col a {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover { color: var(--orange); }
+
+    .footer-bottom {
+      padding-top: var(--space-md);
+      border-top: 1px solid rgba(254, 241, 220, 0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ========================================
+       RESPONSIVE
+       ======================================== */
+    @media (max-width: 1024px) {
+      .hero .container { grid-template-columns: 1fr; text-align: center; }
+      .hero-content { max-width: 100%; }
+      .hero-text { margin: 0 auto var(--space-lg); }
+      .hero-visual { margin-top: var(--space-md); }
+      .hero-bars { max-width: 400px; }
+      .about .container { grid-template-columns: 1fr; }
+      .about-stats { order: -1; }
+      .values-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-links.active {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: rgba(26, 14, 8, 0.98);
+        padding: var(--space-md);
+        gap: var(--space-sm);
+      }
+      .nav-toggle { display: block; }
+      .product-grid { grid-template-columns: 1fr; }
+      .cta-form { flex-direction: column; }
+      .footer-grid { grid-template-columns: 1fr; gap: var(--space-md); }
+      .footer-bottom { flex-direction: column; gap: var(--space-sm); text-align: center; }
+      section { padding: var(--space-xl) 0; }
+    }
+
+    /* ========================================
+       ANIMATIONS
+       ======================================== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .animate-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="container">
+      <a href="#" class="nav-logo">GOODSIR</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#products">Products</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#values">Why Goodsir</a></li>
+        <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <p class="hero-tagline">Eat Goodsir</p>
+        <h1>Better Chocolate <em>for Everyone</em></h1>
+        <p class="hero-text">
+          Premium semi-elaborated chocolate and cocoa products from Colombian agroforestry.
+          Single-origin, ethically sourced, crafted for makers who demand extraordinary flavor.
+        </p>
+        <a href="#products" class="hero-cta">
+          Explore Products
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="hero-visual">
+        <img src="bars.png" alt="Goodsir chocolate bars — Criollo 72%, Salted Peanut Caramel, Dark Milk 54%" class="hero-bars">
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSUMER BARS SHOWCASE -->
+  <section class="bars-showcase" id="bars">
+    <div class="container">
+      <div class="bars-showcase-inner animate-in">
+        <div class="bars-showcase-content">
+          <p class="section-label">Consumer Line</p>
+          <h2 class="section-title">The Goodsir Bar Collection</h2>
+          <p class="section-subtitle">
+            Our finished chocolate bars showcase the exceptional quality of our cacao.
+            Available in single-origin dark, flavored, and dark milk varieties — each bar
+            tells the story of its origin.
+          </p>
+          <div class="bar-list">
+            <div class="bar-item">
+              <span class="bar-dot" style="background: var(--burgundy)"></span>
+              <div>
+                <strong>Criollo 72%</strong>
+                <span>Single origin, Guaviare — notes of nuts, milk, and cacao</span>
+              </div>
+            </div>
+            <div class="bar-item">
+              <span class="bar-dot" style="background: var(--red)"></span>
+              <div>
+                <strong>Salted Peanut Caramel 72%</strong>
+                <span>Santa Marta cacao — dark chocolate with salted peanut caramel</span>
+              </div>
+            </div>
+            <div class="bar-item">
+              <span class="bar-dot" style="background: var(--orange)"></span>
+              <div>
+                <strong>Dark Milk 54% Cashew Pralin&eacute;</strong>
+                <span>Filled chocolate — smooth cashew pralin&eacute;</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bars-showcase-image">
+          <img src="bars.png" alt="Goodsir chocolate bar lineup" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products" id="products">
+    <div class="container">
+      <div class="section-header animate-in">
+        <p class="section-label">Product Catalog</p>
+        <h2 class="section-title">Semi-Elaborated Cacao Products</h2>
+        <p class="section-subtitle">
+          Every product starts with fine-flavor cacao grown under agroforestry canopy in Colombia.
+          We process at origin to preserve flavor complexity and guarantee traceability.
+        </p>
+      </div>
+
+      <div class="product-grid">
+
+        <!-- Product 1 -->
+        <div class="product-card animate-in">
+          <div class="product-card-header bg-burgundy">
+            <p class="product-category">Couverture</p>
+            <h3 class="product-name">Dark Couverture 72%</h3>
+            <p class="product-origin">Criollo &middot; Guaviare, Colombia</p>
+          </div>
+          <div class="product-card-body">
+            <p class="product-description">
+              Single-origin dark couverture with deep notes of dried fruit, toasted nuts, and subtle floral undertones.
+              Ideal for tempering, molding, and enrobing.
+            </p>
+            <div class="product-specs">
+              <span class="spec-tag">72% Cacao</span>
+              <span class="spec-tag">Single Origin</span>
+              <span class="spec-tag">Fine Flavor</span>
+            </div>
+            <p class="product-formats"><strong>Formats:</strong> 1kg blocks, 5kg slabs, 25kg cases</p>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card animate-in">
+          <div class="product-card-header bg-red">
+            <p class="product-category">Couverture</p>
+            <h3 class="product-name">Dark Milk Couverture 54%</h3>
+            <p class="product-origin">Blend &middot; Sierra Nevada, Colombia</p>
+          </div>
+          <div class="product-card-body">
+            <p class="product-description">
+              A rich dark milk couverture that balances cacao intensity with creamy caramel sweetness.
+              Exceptional for ganache, pralines, and bonbons.
+            </p>
+            <div class="product-specs">
+              <span class="spec-tag">54% Cacao</span>
+              <span class="spec-tag">Dark Milk</span>
+              <span class="spec-tag">Caramel Notes</span>
+            </div>
+            <p class="product-formats"><strong>Formats:</strong> 1kg blocks, 5kg slabs, 25kg cases</p>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card animate-in">
+          <div class="product-card-header bg-orange">
+            <p class="product-category">Cacao Nibs</p>
+            <h3 class="product-name">Roasted Cacao Nibs</h3>
+            <p class="product-origin">Criollo &middot; Guaviare, Colombia</p>
+          </div>
+          <div class="product-card-body">
+            <p class="product-description">
+              Carefully roasted and cracked single-origin nibs. Intense cacao flavor with bright acidity
+              and complex nutty finish. Perfect for baking, brewing, and snacking.
+            </p>
+            <div class="product-specs">
+              <span class="spec-tag">100% Cacao</span>
+              <span class="spec-tag">Roasted</span>
+              <span class="spec-tag">No Additives</span>
+            </div>
+            <p class="product-formats"><strong>Formats:</strong> 500g bags, 5kg bags, 25kg boxes</p>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card animate-in">
+          <div class="product-card-header bg-brown">
+            <p class="product-category">Cacao Powder</p>
+            <h3 class="product-name">Natural Cacao Powder</h3>
+            <p class="product-origin">Blend &middot; Multiple Regions, Colombia</p>
+          </div>
+          <div class="product-card-body">
+            <p class="product-description">
+              Non-alkalized, stone-ground cacao powder that preserves the full spectrum of natural flavors
+              and antioxidants. Rich color, bold taste.
+            </p>
+            <div class="product-specs">
+              <span class="spec-tag">20-22% Fat</span>
+              <span class="spec-tag">Non-Alkalized</span>
+              <span class="spec-tag">Stone Ground</span>
+            </div>
+            <p class="product-formats"><strong>Formats:</strong> 1kg bags, 5kg bags, 25kg drums</p>
+          </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="product-card animate-in">
+          <div class="product-card-header bg-brown-medium">
+            <p class="product-category">Cacao Butter</p>
+            <h3 class="product-name">Deodorized Cacao Butter</h3>
+            <p class="product-origin">Colombian Fine Flavor Cacao</p>
+          </div>
+          <div class="product-card-body">
+            <p class="product-description">
+              Pure, food-grade cacao butter gently deodorized to provide a neutral base for white chocolate,
+              confections, and cosmetic applications.
+            </p>
+            <div class="product-specs">
+              <span class="spec-tag">100% Cacao Butter</span>
+              <span class="spec-tag">Deodorized</span>
+              <span class="spec-tag">Food Grade</span>
+            </div>
+            <p class="product-formats"><strong>Formats:</strong> 1kg blocks, 5kg slabs, 25kg cases</p>
+          </div>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="product-card animate-in">
+          <div class="product-card-header bg-dark">
+            <p class="product-category">Cacao Liquor</p>
+            <h3 class="product-name">Pure Cacao Liquor</h3>
+            <p class="product-origin">Single-Origin &middot; Guaviare, Colombia</p>
+          </div>
+          <div class="product-card-body">
+            <p class="product-description">
+              100% pure cacao mass from roasted and ground fine-flavor beans.
+              The essential starting point for craft chocolate makers and pastry professionals.
+            </p>
+            <div class="product-specs">
+              <span class="spec-tag">100% Cacao Mass</span>
+              <span class="spec-tag">Single Origin</span>
+              <span class="spec-tag">Craft Grade</span>
+            </div>
+            <p class="product-formats"><strong>Formats:</strong> 1kg blocks, 5kg slabs, 25kg cases</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-stats">
+        <div class="stat-card animate-in">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Colombian Origin</div>
+        </div>
+        <div class="stat-card animate-in">
+          <div class="stat-number">Fine</div>
+          <div class="stat-label">Flavor Certified</div>
+        </div>
+        <div class="stat-card animate-in">
+          <div class="stat-number">0%</div>
+          <div class="stat-label">Deforestation</div>
+        </div>
+        <div class="stat-card animate-in">
+          <div class="stat-number">Fair</div>
+          <div class="stat-label">Trade Verified</div>
+        </div>
+      </div>
+      <div class="about-content">
+        <p class="section-label">Our Story</p>
+        <h2 class="section-title">Chocolate That Does Good, Sir.</h2>
+        <p class="about-text">
+          Goodsir was born from a simple belief: the best chocolate comes from healthy forests and
+          fairly compensated farmers. We source exclusively from agroforestry systems in Colombia,
+          where cacao grows alongside native timber, fruit trees, and medicinal plants.
+        </p>
+        <p class="about-text">
+          By processing at origin, we keep more value in the communities that grow our cacao.
+          Our semi-elaborated products give chocolatiers, bakers, and food manufacturers access to
+          extraordinary Colombian flavor — with full traceability from forest to factory.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="values" id="values">
+    <div class="container">
+      <div class="section-header animate-in">
+        <p class="section-label">Why Goodsir</p>
+        <h2 class="section-title">Built Different, from the Ground Up</h2>
+        <p class="section-subtitle">
+          Every decision we make — from sourcing to shipping — is designed to produce
+          better chocolate while building a better supply chain.
+        </p>
+      </div>
+      <div class="values-grid">
+        <div class="value-card animate-in">
+          <div class="value-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3 class="value-title">Agroforestry Sourced</h3>
+          <p class="value-text">
+            Our cacao grows in multi-layer agroforestry systems — not monoculture plantations.
+            This produces more complex flavors while regenerating degraded land.
+          </p>
+        </div>
+        <div class="value-card animate-in">
+          <div class="value-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <h3 class="value-title">Full Traceability</h3>
+          <p class="value-text">
+            Every batch is traceable to the farm and the harvest. We document the entire journey
+            so you can tell your customers exactly where their chocolate comes from.
+          </p>
+        </div>
+        <div class="value-card animate-in">
+          <div class="value-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          </div>
+          <h3 class="value-title">Fair to Farmers</h3>
+          <p class="value-text">
+            We pay above market price and invest in post-harvest infrastructure.
+            Processing at origin means more value stays in the communities that grow our cacao.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="contact">
+    <div class="container">
+      <h2 class="section-title">Ready to Taste the Difference?</h2>
+      <p>Request samples, pricing, or a custom product spec. We ship worldwide.</p>
+      <form class="cta-form" onsubmit="handleSubmit(event)">
+        <input type="email" placeholder="your@email.com" required>
+        <button type="submit">Request Samples</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="nav-logo">GOODSIR</span>
+          <p class="footer-tagline">
+            Better Chocolate for Everyone. Premium semi-elaborated cacao products
+            from Colombian agroforestry.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="#products">Couverture</a></li>
+            <li><a href="#products">Cacao Nibs</a></li>
+            <li><a href="#products">Cacao Powder</a></li>
+            <li><a href="#products">Cacao Butter</a></li>
+            <li><a href="#products">Cacao Liquor</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#about">Our Story</a></li>
+            <li><a href="#values">Why Goodsir</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="mailto:hello@eatgoodsir.com">hello@eatgoodsir.com</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Goodsir. All rights reserved.</span>
+        <span>Made with cacao &amp; conscience in Colombia</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    document.getElementById('navToggle').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('active');
+    });
+
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.animate-in').forEach(el => observer.observe(el));
+
+    // Form handler
+    function handleSubmit(e) {
+      e.preventDefault();
+      const input = e.target.querySelector('input');
+      const btn = e.target.querySelector('button');
+      btn.textContent = 'Thank you!';
+      btn.style.background = 'var(--cream)';
+      btn.style.color = 'var(--burgundy)';
+      input.value = '';
+      setTimeout(() => {
+        btn.textContent = 'Request Samples';
+        btn.style.background = '';
+        btn.style.color = '';
+      }, 3000);
+    }
+  </script>
+
+</body>
+</html>
