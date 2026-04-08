@@ -4,40 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Goodsir — Better Chocolate for Everyone</title>
-  <meta name="description" content="Goodsir offers premium semi-elaborated chocolate and cocoa products. Single-origin Colombian cacao, ethically sourced through agroforestry. Eat Goodsir.">
+  <meta name="description" content="Premium chocolate bars, semi-elaborated cocoa products, and turnkey chocolate programs for hotels, restaurants, and makers. 100% Colombian. Zero compromise.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* ========================================
-       GOODSIR COLOR SYSTEM
-       Extracted from bar label artwork
-       ======================================== */
     :root {
-      /* Primary palette — from the three bar labels */
-      --burgundy:     #881b1d;
-      --burgundy-dark:#6b1415;
-      --red:          #d93607;
-      --red-light:    #e84a1f;
-      --orange:       #f67d09;
-      --orange-light: #f89a3a;
+      --burgundy:      #881b1d;
+      --burgundy-dark:  #6b1415;
+      --red:           #d93607;
+      --red-light:     #e84a1f;
+      --orange:        #f67d09;
+      --orange-light:  #f89a3a;
 
-      /* Neutrals */
-      --cream:        #fef1dc;
-      --cream-light:  #fef8ee;
-      --cream-dark:   #f5e0c0;
-      --brown-dark:   #2a1810;
-      --brown:        #4a2c1a;
-      --brown-medium: #6b3d22;
+      --cream:         #fef1dc;
+      --cream-light:   #fef8ee;
+      --cream-dark:    #f5e0c0;
+      --brown-dark:    #2a1810;
+      --brown:         #4a2c1a;
+      --brown-medium:  #6b3d22;
 
-      /* Functional */
-      --text-dark:    #1a0e08;
-      --text-body:    #3d2518;
-      --text-muted:   #7a5c4a;
-      --bg-light:     #fffcf7;
-      --bg-section:   #fdf5ea;
+      --text-dark:     #1a0e08;
+      --text-body:     #3d2518;
+      --text-muted:    #7a5c4a;
+      --bg-light:      #fffcf7;
+      --bg-section:    #fdf5ea;
 
-      /* Spacing */
       --space-xs: 0.5rem;
       --space-sm: 1rem;
       --space-md: 2rem;
@@ -46,11 +38,7 @@
       --space-2xl: 8rem;
     }
 
-    /* ========================================
-       RESET & BASE
-       ======================================== */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -77,13 +65,11 @@
     }
 
     /* ========================================
-       NAVIGATION
+       NAV
        ======================================== */
     nav {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       z-index: 100;
       background: rgba(26, 14, 8, 0.95);
       backdrop-filter: blur(12px);
@@ -122,9 +108,9 @@
     .nav-links a:hover { color: var(--orange); }
 
     .nav-cta {
-      background: var(--burgundy);
+      background: var(--burgundy) !important;
       color: var(--cream) !important;
-      padding: 0.6rem 1.4rem;
+      padding: 0.6rem 1.4rem !important;
       border-radius: 6px;
       transition: background 0.2s !important;
     }
@@ -163,23 +149,10 @@
     .hero::before {
       content: '';
       position: absolute;
-      top: -40%;
-      right: -20%;
-      width: 80%;
-      height: 150%;
+      top: -40%; right: -20%;
+      width: 80%; height: 150%;
       background: radial-gradient(ellipse, var(--red) 0%, transparent 70%);
-      opacity: 0.3;
-    }
-
-    .hero::after {
-      content: '';
-      position: absolute;
-      bottom: -20%;
-      left: -10%;
-      width: 60%;
-      height: 80%;
-      background: radial-gradient(ellipse, var(--burgundy-dark) 0%, transparent 70%);
-      opacity: 0.5;
+      opacity: 0.25;
     }
 
     .hero .container {
@@ -216,19 +189,23 @@
     }
 
     .hero-text {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       color: var(--cream-dark);
-      line-height: 1.8;
+      line-height: 1.85;
       margin-bottom: var(--space-lg);
-      max-width: 480px;
+      max-width: 500px;
     }
 
-    .hero-cta {
+    .hero-cta-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
       display: inline-flex;
       align-items: center;
       gap: 0.75rem;
-      background: var(--orange);
-      color: var(--text-dark);
       font-weight: 600;
       font-size: 1rem;
       padding: 1rem 2rem;
@@ -237,19 +214,34 @@
       letter-spacing: 0.02em;
     }
 
-    .hero-cta:hover {
+    .btn-primary {
+      background: var(--orange);
+      color: var(--text-dark);
+    }
+
+    .btn-primary:hover {
       background: var(--orange-light);
       transform: translateY(-2px);
       box-shadow: 0 8px 24px rgba(246, 125, 9, 0.3);
     }
 
-    .hero-cta svg {
-      width: 20px;
-      height: 20px;
+    .btn-outline {
+      background: transparent;
+      color: var(--cream);
+      border: 1.5px solid rgba(254, 241, 220, 0.3);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--cream);
+      background: rgba(254, 241, 220, 0.06);
+    }
+
+    .btn svg {
+      width: 20px; height: 20px;
       transition: transform 0.25s;
     }
 
-    .hero-cta:hover svg { transform: translateX(4px); }
+    .btn-primary:hover svg { transform: translateX(4px); }
 
     .hero-visual {
       display: flex;
@@ -267,6 +259,79 @@
 
     .hero-bars:hover {
       transform: scale(1.03) rotate(-1deg);
+    }
+
+    /* ========================================
+       PROMISE BAR (trust strip)
+       ======================================== */
+    .promise-bar {
+      background: var(--brown-dark);
+      padding: var(--space-md) 0;
+      border-bottom: 2px solid var(--burgundy);
+    }
+
+    .promise-items {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: var(--space-md) var(--space-lg);
+    }
+
+    .promise-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--cream-dark);
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+
+    .promise-icon {
+      width: 28px; height: 28px;
+      background: var(--burgundy);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .promise-icon svg {
+      width: 14px; height: 14px;
+      stroke: var(--orange);
+      fill: none;
+      stroke-width: 2.5;
+    }
+
+    /* ========================================
+       SECTION SHARED
+       ======================================== */
+    section { padding: var(--space-2xl) 0; }
+
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: var(--space-sm);
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      margin-bottom: var(--space-sm);
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 640px;
+      line-height: 1.85;
+    }
+
+    .section-header {
+      margin-bottom: var(--space-lg);
     }
 
     /* ========================================
@@ -291,7 +356,7 @@
     .bar-list {
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 1.25rem;
     }
 
     .bar-item {
@@ -301,8 +366,7 @@
     }
 
     .bar-dot {
-      width: 12px;
-      height: 12px;
+      width: 12px; height: 12px;
       border-radius: 50%;
       flex-shrink: 0;
       margin-top: 6px;
@@ -318,6 +382,7 @@
     .bar-item span {
       font-size: 0.9rem;
       color: var(--text-muted);
+      line-height: 1.6;
     }
 
     .bars-showcase-image img {
@@ -326,45 +391,23 @@
       box-shadow: 0 16px 48px rgba(74, 44, 26, 0.12);
     }
 
-    @media (max-width: 1024px) {
-      .bars-showcase-inner { grid-template-columns: 1fr; }
-      .bars-showcase-image { order: -1; }
-    }
-
-    /* ========================================
-       SECTION SHARED
-       ======================================== */
-    section { padding: var(--space-2xl) 0; }
-
-    .section-label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--red);
-      margin-bottom: var(--space-sm);
-    }
-
-    .section-title {
-      font-size: clamp(2rem, 3.5vw, 3rem);
-      margin-bottom: var(--space-sm);
-    }
-
-    .section-subtitle {
-      font-size: 1.1rem;
-      color: var(--text-muted);
-      max-width: 600px;
-      line-height: 1.8;
-    }
-
-    .section-header {
-      margin-bottom: var(--space-lg);
-    }
-
     /* ========================================
        PRODUCT CATALOG
        ======================================== */
     .products { background: var(--bg-section); }
+
+    .product-category-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      color: var(--text-dark);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-xs);
+      border-bottom: 2px solid var(--cream-dark);
+    }
+
+    .product-category-group + .product-category-group {
+      margin-top: var(--space-lg);
+    }
 
     .product-grid {
       display: grid;
@@ -387,7 +430,6 @@
 
     .product-card-header {
       padding: 2.5rem 2rem 1.5rem;
-      position: relative;
     }
 
     .product-card-header.bg-burgundy { background: var(--burgundy); }
@@ -397,7 +439,7 @@
     .product-card-header.bg-brown-medium { background: var(--brown-medium); }
     .product-card-header.bg-dark { background: var(--brown-dark); }
 
-    .product-category {
+    .product-cat-label {
       font-size: 0.75rem;
       font-weight: 600;
       letter-spacing: 0.15em;
@@ -408,7 +450,7 @@
 
     .product-name {
       font-family: 'DM Serif Display', serif;
-      font-size: 1.6rem;
+      font-size: 1.5rem;
       color: var(--cream);
       margin-bottom: 0.5rem;
     }
@@ -418,9 +460,7 @@
       color: rgba(254, 241, 220, 0.6);
     }
 
-    .product-card-body {
-      padding: 1.5rem 2rem 2rem;
-    }
+    .product-card-body { padding: 1.5rem 2rem 2rem; }
 
     .product-description {
       font-size: 0.95rem;
@@ -458,7 +498,134 @@
     }
 
     /* ========================================
-       ABOUT / STORY
+       HORECA / CHOCOLATE PROGRAM
+       ======================================== */
+    .program {
+      background: var(--burgundy);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .program::before {
+      content: '';
+      position: absolute;
+      bottom: -30%; right: -10%;
+      width: 60%; height: 100%;
+      background: radial-gradient(ellipse, var(--red) 0%, transparent 70%);
+      opacity: 0.15;
+    }
+
+    .program .container {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .program .section-label { color: var(--orange); }
+    .program .section-title { color: var(--cream); margin-bottom: var(--space-md); }
+
+    .program-text {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: var(--cream-dark);
+    }
+
+    .program-text + .program-text { margin-top: var(--space-sm); }
+
+    .program-features {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .program-feature {
+      background: rgba(254, 241, 220, 0.05);
+      border: 1px solid rgba(254, 241, 220, 0.1);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+
+    .program-feature-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.2rem;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+
+    .program-feature-text {
+      font-size: 0.92rem;
+      color: var(--cream-dark);
+      line-height: 1.7;
+    }
+
+    /* ========================================
+       CLEAN LABEL / PURITY
+       ======================================== */
+    .purity {
+      background: var(--bg-light);
+    }
+
+    .purity .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .purity-text {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: var(--text-body);
+    }
+
+    .purity-text + .purity-text { margin-top: var(--space-sm); }
+
+    .purity-callout {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      color: var(--burgundy);
+      line-height: 1.5;
+      margin-top: var(--space-md);
+      padding-left: 1.5rem;
+      border-left: 3px solid var(--orange);
+    }
+
+    .never-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .never-item {
+      background: var(--cream);
+      border-radius: 12px;
+      padding: 1.75rem;
+      text-align: center;
+    }
+
+    .never-icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+      line-height: 1;
+    }
+
+    .never-label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .never-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ========================================
+       ABOUT / MISSION
        ======================================== */
     .about .container {
       display: grid;
@@ -509,7 +676,6 @@
        VALUES
        ======================================== */
     .values { background: var(--brown-dark); color: var(--cream); }
-
     .values .section-label { color: var(--orange); }
     .values .section-title { color: var(--cream); }
     .values .section-subtitle { color: var(--cream-dark); }
@@ -528,8 +694,7 @@
     }
 
     .value-icon {
-      width: 48px;
-      height: 48px;
+      width: 48px; height: 48px;
       background: var(--burgundy);
       border-radius: 10px;
       display: flex;
@@ -539,8 +704,7 @@
     }
 
     .value-icon svg {
-      width: 24px;
-      height: 24px;
+      width: 24px; height: 24px;
       stroke: var(--cream);
       fill: none;
       stroke-width: 1.5;
@@ -560,7 +724,7 @@
     }
 
     /* ========================================
-       CTA SECTION
+       CTA
        ======================================== */
     .cta-section {
       background: var(--burgundy);
@@ -575,9 +739,10 @@
 
     .cta-section p {
       color: var(--cream-dark);
-      font-size: 1.1rem;
-      max-width: 500px;
+      font-size: 1.05rem;
+      max-width: 540px;
       margin: 0 auto var(--space-md);
+      line-height: 1.8;
     }
 
     .cta-form {
@@ -662,7 +827,6 @@
     }
 
     .footer-col ul { list-style: none; }
-
     .footer-col li + li { margin-top: 0.6rem; }
 
     .footer-col a {
@@ -690,10 +854,15 @@
       .hero .container { grid-template-columns: 1fr; text-align: center; }
       .hero-content { max-width: 100%; }
       .hero-text { margin: 0 auto var(--space-lg); }
+      .hero-cta-group { justify-content: center; }
       .hero-visual { margin-top: var(--space-md); }
-      .hero-bars { max-width: 400px; }
+      .hero-bars { max-width: 420px; }
+      .bars-showcase-inner { grid-template-columns: 1fr; }
+      .bars-showcase-image { order: -1; }
       .about .container { grid-template-columns: 1fr; }
       .about-stats { order: -1; }
+      .program .container { grid-template-columns: 1fr; }
+      .purity .container { grid-template-columns: 1fr; }
       .values-grid { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
     }
@@ -704,15 +873,14 @@
         display: flex;
         flex-direction: column;
         position: absolute;
-        top: 72px;
-        left: 0;
-        right: 0;
+        top: 72px; left: 0; right: 0;
         background: rgba(26, 14, 8, 0.98);
         padding: var(--space-md);
         gap: var(--space-sm);
       }
       .nav-toggle { display: block; }
       .product-grid { grid-template-columns: 1fr; }
+      .never-list { grid-template-columns: 1fr; }
       .cta-form { flex-direction: column; }
       .footer-grid { grid-template-columns: 1fr; gap: var(--space-md); }
       .footer-bottom { flex-direction: column; gap: var(--space-sm); text-align: center; }
@@ -722,11 +890,6 @@
     /* ========================================
        ANIMATIONS
        ======================================== */
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
     .animate-in {
       opacity: 0;
       transform: translateY(24px);
@@ -741,14 +904,15 @@
 </head>
 <body>
 
-  <!-- NAVIGATION -->
+  <!-- NAV -->
   <nav>
     <div class="container">
       <a href="#" class="nav-logo">GOODSIR</a>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#products">Products</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#values">Why Goodsir</a></li>
+        <li><a href="#bars">Our Bars</a></li>
+        <li><a href="#products">Ingredients</a></li>
+        <li><a href="#program">Chocolate Programs</a></li>
+        <li><a href="#about">Our Mission</a></li>
         <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
       </ul>
       <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
@@ -764,13 +928,17 @@
         <p class="hero-tagline">Eat Goodsir</p>
         <h1>Better Chocolate <em>for Everyone</em></h1>
         <p class="hero-text">
-          Premium semi-elaborated chocolate and cocoa products from Colombian agroforestry.
-          Single-origin, ethically sourced, crafted for makers who demand extraordinary flavor.
+          Premium chocolate bars, semi-elaborated cocoa products, and turnkey chocolate programs
+          for hotels, restaurants, and makers. 100% Colombian cacao. Nothing artificial, ever.
+          Just real chocolate, the way it was meant to be.
         </p>
-        <a href="#products" class="hero-cta">
-          Explore Products
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </a>
+        <div class="hero-cta-group">
+          <a href="#products" class="btn btn-primary">
+            Explore Products
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#program" class="btn btn-outline">Chocolate Programs</a>
+        </div>
       </div>
       <div class="hero-visual">
         <img src="bars.png" alt="Goodsir chocolate bars — Criollo 72%, Salted Peanut Caramel, Dark Milk 54%" class="hero-bars">
@@ -778,7 +946,27 @@
     </div>
   </section>
 
-  <!-- CONSUMER BARS SHOWCASE -->
+  <!-- PROMISE BAR -->
+  <div class="promise-bar">
+    <div class="container">
+      <div class="promise-items">
+        <div class="promise-item">
+          <div class="promise-icon">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+          <span><strong>Fine &amp; Fair Certified</strong> &mdash; Zero Slavery, Zero Deforestation, Zero Child Labor</span>
+        </div>
+        <div class="promise-item">
+          <div class="promise-icon">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+          No Soy, No Fillers, No Artificial Anything
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONSUMER BARS -->
   <section class="bars-showcase" id="bars">
     <div class="container">
       <div class="bars-showcase-inner animate-in">
@@ -786,30 +974,31 @@
           <p class="section-label">Consumer Line</p>
           <h2 class="section-title">The Goodsir Bar Collection</h2>
           <p class="section-subtitle">
-            Our finished chocolate bars showcase the exceptional quality of our cacao.
-            Available in single-origin dark, flavored, and dark milk varieties — each bar
-            tells the story of its origin.
+            Our finished chocolate bars are the proof of what our cacao can do. Premium mass-market bars and candies
+            made from the same single-origin Colombian cacao we sell to professionals. Every bar is
+            Fine &amp; Fair Certified — because everyone deserves access to real chocolate
+            that's good for the people who grow it, too.
           </p>
           <div class="bar-list">
             <div class="bar-item">
               <span class="bar-dot" style="background: var(--burgundy)"></span>
               <div>
                 <strong>Criollo 72%</strong>
-                <span>Single origin, Guaviare — notes of nuts, milk, and cacao</span>
+                <span>Single origin from Guaviare, Colombia. Notes of nuts, milk, and deep cacao. A bar that proves dark chocolate doesn't have to be bitter to be real.</span>
               </div>
             </div>
             <div class="bar-item">
               <span class="bar-dot" style="background: var(--red)"></span>
               <div>
                 <strong>Salted Peanut Caramel 72%</strong>
-                <span>Santa Marta cacao — dark chocolate with salted peanut caramel</span>
+                <span>Santa Marta cacao meets salted peanut caramel. Bold, indulgent, and still made with nothing you can't pronounce.</span>
               </div>
             </div>
             <div class="bar-item">
               <span class="bar-dot" style="background: var(--orange)"></span>
               <div>
                 <strong>Dark Milk 54% Cashew Pralin&eacute;</strong>
-                <span>Filled chocolate — smooth cashew pralin&eacute;</span>
+                <span>Filled chocolate with smooth cashew pralin&eacute;. The sweet spot between dark intensity and creamy comfort.</span>
               </div>
             </div>
           </div>
@@ -821,143 +1010,137 @@
     </div>
   </section>
 
-  <!-- PRODUCTS -->
+  <!-- SEMI-ELABORATED PRODUCTS -->
   <section class="products" id="products">
     <div class="container">
       <div class="section-header animate-in">
         <p class="section-label">Product Catalog</p>
-        <h2 class="section-title">Semi-Elaborated Cacao Products</h2>
+        <h2 class="section-title">Semi-Elaborated Cocoa Products</h2>
         <p class="section-subtitle">
-          Every product starts with fine-flavor cacao grown under agroforestry canopy in Colombia.
-          We process at origin to preserve flavor complexity and guarantee traceability.
+          Everything a chocolatier, baker, or food manufacturer needs — processed at origin in Colombia
+          to preserve the full complexity of fine-flavor cacao. No shortcuts, no substitutes, no surprises on the ingredient list.
         </p>
       </div>
 
       <div class="product-grid">
 
-        <!-- Product 1 -->
         <div class="product-card animate-in">
-          <div class="product-card-header bg-burgundy">
-            <p class="product-category">Couverture</p>
-            <h3 class="product-name">Dark Couverture 72%</h3>
-            <p class="product-origin">Criollo &middot; Guaviare, Colombia</p>
+          <div class="product-card-header bg-dark">
+            <p class="product-cat-label">Cacao Mass</p>
+            <h3 class="product-name">Cocoa Liquor / Mass</h3>
+            <p class="product-origin">Single-Origin &middot; Colombian Fine Flavor</p>
           </div>
           <div class="product-card-body">
             <p class="product-description">
-              Single-origin dark couverture with deep notes of dried fruit, toasted nuts, and subtle floral undertones.
-              Ideal for tempering, molding, and enrobing.
-            </p>
-            <div class="product-specs">
-              <span class="spec-tag">72% Cacao</span>
-              <span class="spec-tag">Single Origin</span>
-              <span class="spec-tag">Fine Flavor</span>
-            </div>
-            <p class="product-formats"><strong>Formats:</strong> 1kg blocks, 5kg slabs, 25kg cases</p>
-          </div>
-        </div>
-
-        <!-- Product 2 -->
-        <div class="product-card animate-in">
-          <div class="product-card-header bg-red">
-            <p class="product-category">Couverture</p>
-            <h3 class="product-name">Dark Milk Couverture 54%</h3>
-            <p class="product-origin">Blend &middot; Sierra Nevada, Colombia</p>
-          </div>
-          <div class="product-card-body">
-            <p class="product-description">
-              A rich dark milk couverture that balances cacao intensity with creamy caramel sweetness.
-              Exceptional for ganache, pralines, and bonbons.
-            </p>
-            <div class="product-specs">
-              <span class="spec-tag">54% Cacao</span>
-              <span class="spec-tag">Dark Milk</span>
-              <span class="spec-tag">Caramel Notes</span>
-            </div>
-            <p class="product-formats"><strong>Formats:</strong> 1kg blocks, 5kg slabs, 25kg cases</p>
-          </div>
-        </div>
-
-        <!-- Product 3 -->
-        <div class="product-card animate-in">
-          <div class="product-card-header bg-orange">
-            <p class="product-category">Cacao Nibs</p>
-            <h3 class="product-name">Roasted Cacao Nibs</h3>
-            <p class="product-origin">Criollo &middot; Guaviare, Colombia</p>
-          </div>
-          <div class="product-card-body">
-            <p class="product-description">
-              Carefully roasted and cracked single-origin nibs. Intense cacao flavor with bright acidity
-              and complex nutty finish. Perfect for baking, brewing, and snacking.
+              100% pure cacao mass from roasted, ground fine-flavor beans. The essential starting point
+              for craft chocolate — nothing added, nothing removed. Rich, complex, and ready to work with.
             </p>
             <div class="product-specs">
               <span class="spec-tag">100% Cacao</span>
-              <span class="spec-tag">Roasted</span>
+              <span class="spec-tag">Single Origin</span>
               <span class="spec-tag">No Additives</span>
             </div>
-            <p class="product-formats"><strong>Formats:</strong> 500g bags, 5kg bags, 25kg boxes</p>
+            <p class="product-formats"><strong>Formats:</strong> 1kg blocks &middot; 5kg slabs &middot; 25kg cases</p>
           </div>
         </div>
 
-        <!-- Product 4 -->
         <div class="product-card animate-in">
           <div class="product-card-header bg-brown">
-            <p class="product-category">Cacao Powder</p>
-            <h3 class="product-name">Natural Cacao Powder</h3>
-            <p class="product-origin">Blend &middot; Multiple Regions, Colombia</p>
+            <p class="product-cat-label">Butter</p>
+            <h3 class="product-name">Natural Cocoa Butter</h3>
+            <p class="product-origin">Pressed at Origin &middot; Colombia</p>
           </div>
           <div class="product-card-body">
             <p class="product-description">
-              Non-alkalized, stone-ground cacao powder that preserves the full spectrum of natural flavors
-              and antioxidants. Rich color, bold taste.
+              Pure, unrefined cocoa butter pressed from fine-flavor cacao. Retains the natural aroma and flavor
+              of the bean. Ideal for couverture, confections, and applications where chocolate character matters.
+            </p>
+            <div class="product-specs">
+              <span class="spec-tag">100% Cocoa Butter</span>
+              <span class="spec-tag">Unrefined</span>
+              <span class="spec-tag">Natural Aroma</span>
+            </div>
+            <p class="product-formats"><strong>Formats:</strong> 1kg blocks &middot; 5kg slabs &middot; 25kg cases</p>
+          </div>
+        </div>
+
+        <div class="product-card animate-in">
+          <div class="product-card-header bg-brown-medium">
+            <p class="product-cat-label">Butter</p>
+            <h3 class="product-name">Deodorized Cocoa Butter</h3>
+            <p class="product-origin">Refined &middot; Colombian Fine Flavor</p>
+          </div>
+          <div class="product-card-body">
+            <p class="product-description">
+              Gently deodorized cocoa butter for a clean, neutral base. Perfect for white chocolate, compound coatings,
+              and cosmetic applications — still 100% pure cocoa butter, just without the strong cacao scent.
+            </p>
+            <div class="product-specs">
+              <span class="spec-tag">100% Cocoa Butter</span>
+              <span class="spec-tag">Deodorized</span>
+              <span class="spec-tag">Neutral Profile</span>
+            </div>
+            <p class="product-formats"><strong>Formats:</strong> 1kg blocks &middot; 5kg slabs &middot; 25kg cases</p>
+          </div>
+        </div>
+
+        <div class="product-card animate-in">
+          <div class="product-card-header bg-burgundy">
+            <p class="product-cat-label">Powder</p>
+            <h3 class="product-name">Natural Cocoa Powder</h3>
+            <p class="product-origin">Stone Ground &middot; Multiple Regions, Colombia</p>
+          </div>
+          <div class="product-card-body">
+            <p class="product-description">
+              Non-alkalized cocoa powder that preserves the full flavor spectrum and natural antioxidants.
+              Deep color, bold taste, and no chemical processing. The way cocoa powder should be.
             </p>
             <div class="product-specs">
               <span class="spec-tag">20-22% Fat</span>
               <span class="spec-tag">Non-Alkalized</span>
               <span class="spec-tag">Stone Ground</span>
             </div>
-            <p class="product-formats"><strong>Formats:</strong> 1kg bags, 5kg bags, 25kg drums</p>
+            <p class="product-formats"><strong>Formats:</strong> 1kg bags &middot; 5kg bags &middot; 25kg drums</p>
           </div>
         </div>
 
-        <!-- Product 5 -->
         <div class="product-card animate-in">
-          <div class="product-card-header bg-brown-medium">
-            <p class="product-category">Cacao Butter</p>
-            <h3 class="product-name">Deodorized Cacao Butter</h3>
-            <p class="product-origin">Colombian Fine Flavor Cacao</p>
+          <div class="product-card-header bg-orange">
+            <p class="product-cat-label">Nibs</p>
+            <h3 class="product-name">Roasted Cacao Nibs</h3>
+            <p class="product-origin">Criollo &middot; Guaviare, Colombia</p>
           </div>
           <div class="product-card-body">
             <p class="product-description">
-              Pure, food-grade cacao butter gently deodorized to provide a neutral base for white chocolate,
-              confections, and cosmetic applications.
+              Carefully roasted and cracked single-origin nibs with intense cacao flavor, bright acidity, and a complex
+              nutty finish. For baking, brewing, snacking, or making your own chocolate from scratch.
             </p>
             <div class="product-specs">
-              <span class="spec-tag">100% Cacao Butter</span>
-              <span class="spec-tag">Deodorized</span>
-              <span class="spec-tag">Food Grade</span>
-            </div>
-            <p class="product-formats"><strong>Formats:</strong> 1kg blocks, 5kg slabs, 25kg cases</p>
-          </div>
-        </div>
-
-        <!-- Product 6 -->
-        <div class="product-card animate-in">
-          <div class="product-card-header bg-dark">
-            <p class="product-category">Cacao Liquor</p>
-            <h3 class="product-name">Pure Cacao Liquor</h3>
-            <p class="product-origin">Single-Origin &middot; Guaviare, Colombia</p>
-          </div>
-          <div class="product-card-body">
-            <p class="product-description">
-              100% pure cacao mass from roasted and ground fine-flavor beans.
-              The essential starting point for craft chocolate makers and pastry professionals.
-            </p>
-            <div class="product-specs">
-              <span class="spec-tag">100% Cacao Mass</span>
+              <span class="spec-tag">100% Cacao</span>
+              <span class="spec-tag">Roasted</span>
               <span class="spec-tag">Single Origin</span>
-              <span class="spec-tag">Craft Grade</span>
             </div>
-            <p class="product-formats"><strong>Formats:</strong> 1kg blocks, 5kg slabs, 25kg cases</p>
+            <p class="product-formats"><strong>Formats:</strong> 500g bags &middot; 5kg bags &middot; 25kg boxes</p>
+          </div>
+        </div>
+
+        <div class="product-card animate-in">
+          <div class="product-card-header bg-red">
+            <p class="product-cat-label">Ready to Melt</p>
+            <h3 class="product-name">Bulk Chocolate</h3>
+            <p class="product-origin">Multiple Formulations &middot; Colombia</p>
+          </div>
+          <div class="product-card-body">
+            <p class="product-description">
+              Ready-to-melt bulk chocolate in dark, milk, and white formulations. Pre-tempered for easy
+              use in high-volume operations. Real chocolate — no palm oil, no soy lecithin, no filler fats.
+            </p>
+            <div class="product-specs">
+              <span class="spec-tag">Dark / Milk / White</span>
+              <span class="spec-tag">Ready to Melt</span>
+              <span class="spec-tag">Clean Label</span>
+            </div>
+            <p class="product-formats"><strong>Formats:</strong> 2.5kg bags &middot; 10kg cases &middot; Custom formulations</p>
           </div>
         </div>
 
@@ -965,39 +1148,134 @@
     </div>
   </section>
 
-  <!-- ABOUT -->
+  <!-- CHOCOLATE PROGRAMS FOR HORECA -->
+  <section class="program" id="program">
+    <div class="container">
+      <div class="animate-in">
+        <p class="section-label">For Hotels, Restaurants &amp; Makers</p>
+        <h2 class="section-title">Jump-Start Your Chocolate Program</h2>
+        <p class="program-text">
+          Want to make your own bonbons, truffles, or signature desserts in-house — but don't know where to start?
+          Goodsir provides everything you need: premium ready-to-melt chocolate, the right equipment, and hands-on
+          training from professional chocolatiers.
+        </p>
+        <p class="program-text">
+          We've designed turnkey chocolate programs specifically for hospitality and food service.
+          Whether you're a boutique hotel looking for a signature amenity, a restaurant building a dessert program,
+          or a new maker entering the market, we'll get you from zero to production-ready.
+        </p>
+      </div>
+      <div class="program-features animate-in">
+        <div class="program-feature">
+          <h3 class="program-feature-title">Equipment &amp; Setup</h3>
+          <p class="program-feature-text">
+            Tempering machines, molds, and tools sized for your operation. We spec the right equipment
+            for your volume and goals — no overselling, no guesswork.
+          </p>
+        </div>
+        <div class="program-feature">
+          <h3 class="program-feature-title">Training &amp; Recipes</h3>
+          <p class="program-feature-text">
+            On-site training from professional chocolatiers. Your team learns tempering, molding, enrobing,
+            and ganache fundamentals — plus a library of tested recipes to start with.
+          </p>
+        </div>
+        <div class="program-feature">
+          <h3 class="program-feature-title">Ongoing Supply</h3>
+          <p class="program-feature-text">
+            Consistent, reliable supply of ready-to-melt bulk chocolate and semi-elaborated products.
+            Same quality every batch, shipped on your schedule.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLEAN LABEL / PURITY -->
+  <section class="purity" id="purity">
+    <div class="container">
+      <div class="animate-in">
+        <p class="section-label">The Goodsir Standard</p>
+        <h2 class="section-title">Nothing Strange. Ever.</h2>
+        <p class="purity-text">
+          Most chocolate on the market is designed to be cheap, not good. Filler fats replace cocoa butter.
+          Soy lecithin pads out the ingredient list. Artificial flavors mask the absence of real cacao.
+          That's not chocolate — it's a cost-optimization exercise.
+        </p>
+        <p class="purity-text">
+          Goodsir takes the opposite approach. We start with exceptional cacao and then get out of the way.
+          No soy. No palm oil. No artificial flavors. No filler fats brought in to bring down costs.
+          Just real ingredients, honest processing, and chocolate that tastes like chocolate.
+        </p>
+        <p class="purity-callout">
+          100% goodness and real chocolate, the way it was meant to be.
+        </p>
+      </div>
+      <div class="never-list animate-in">
+        <div class="never-item">
+          <div class="never-icon">&#10005;</div>
+          <div class="never-label">No Soy Lecithin</div>
+          <div class="never-sub">Real cocoa butter only</div>
+        </div>
+        <div class="never-item">
+          <div class="never-icon">&#10005;</div>
+          <div class="never-label">No Filler Fats</div>
+          <div class="never-sub">No palm oil or substitutes</div>
+        </div>
+        <div class="never-item">
+          <div class="never-icon">&#10005;</div>
+          <div class="never-label">No Artificial Flavors</div>
+          <div class="never-sub">Real cacao, real vanilla</div>
+        </div>
+        <div class="never-item">
+          <div class="never-icon">&#10005;</div>
+          <div class="never-label">No Shortcuts</div>
+          <div class="never-sub">Every batch done right</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / MISSION -->
   <section class="about" id="about">
     <div class="container">
-      <div class="about-stats">
-        <div class="stat-card animate-in">
+      <div class="about-stats animate-in">
+        <div class="stat-card">
           <div class="stat-number">100%</div>
           <div class="stat-label">Colombian Origin</div>
         </div>
-        <div class="stat-card animate-in">
-          <div class="stat-number">Fine</div>
-          <div class="stat-label">Flavor Certified</div>
+        <div class="stat-card">
+          <div class="stat-number">Fine &amp; Fair</div>
+          <div class="stat-label">Certified</div>
         </div>
-        <div class="stat-card animate-in">
+        <div class="stat-card">
           <div class="stat-number">0%</div>
           <div class="stat-label">Deforestation</div>
         </div>
-        <div class="stat-card animate-in">
-          <div class="stat-number">Fair</div>
-          <div class="stat-label">Trade Verified</div>
+        <div class="stat-card">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Traceable Supply</div>
         </div>
       </div>
-      <div class="about-content">
-        <p class="section-label">Our Story</p>
-        <h2 class="section-title">Chocolate That Does Good, Sir.</h2>
+      <div class="about-content animate-in">
+        <p class="section-label">Our Mission</p>
+        <h2 class="section-title">Keep the Value Where It Belongs</h2>
         <p class="about-text">
-          Goodsir was born from a simple belief: the best chocolate comes from healthy forests and
-          fairly compensated farmers. We source exclusively from agroforestry systems in Colombia,
-          where cacao grows alongside native timber, fruit trees, and medicinal plants.
+          The cocoa industry has a structural problem: producer countries grow the cacao, but almost all
+          of the value — the processing, manufacturing, branding, and profits — happens somewhere else.
+          Communities that grow the world's chocolate remain in poverty while the finished product generates
+          billions in wealthy consumer markets.
         </p>
         <p class="about-text">
-          By processing at origin, we keep more value in the communities that grow our cacao.
-          Our semi-elaborated products give chocolatiers, bakers, and food manufacturers access to
-          extraordinary Colombian flavor — with full traceability from forest to factory.
+          Goodsir exists to change that equation. By processing at origin in Colombia, we keep more of the
+          cocoa value chain in the hands of the people and communities who make it possible. Every Goodsir
+          product is Fine &amp; Fair Certified — independently verified to be free of slavery, child labor,
+          and deforestation. We pay fairly, we invest in infrastructure, and we build the kind of local
+          capacity that creates lasting economic opportunity — not just another crop cycle.
+        </p>
+        <p class="about-text">
+          This is how you eliminate poverty in producer countries. Not with charity, but by building real
+          industries that capture real value — and making sure that value stays home.
         </p>
       </div>
     </div>
@@ -1011,7 +1289,7 @@
         <h2 class="section-title">Built Different, from the Ground Up</h2>
         <p class="section-subtitle">
           Every decision we make — from sourcing to shipping — is designed to produce
-          better chocolate while building a better supply chain.
+          better chocolate while building a better industry.
         </p>
       </div>
       <div class="values-grid">
@@ -1019,30 +1297,30 @@
           <div class="value-icon">
             <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
           </div>
-          <h3 class="value-title">Agroforestry Sourced</h3>
+          <h3 class="value-title">Processed at Origin</h3>
           <p class="value-text">
-            Our cacao grows in multi-layer agroforestry systems — not monoculture plantations.
-            This produces more complex flavors while regenerating degraded land.
+            We don't just export raw beans. We process cocoa into finished and semi-elaborated products
+            in Colombia — keeping the value, the jobs, and the expertise in the producer country.
           </p>
         </div>
         <div class="value-card animate-in">
           <div class="value-icon">
             <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
           </div>
-          <h3 class="value-title">Full Traceability</h3>
+          <h3 class="value-title">Fully Traceable</h3>
           <p class="value-text">
-            Every batch is traceable to the farm and the harvest. We document the entire journey
-            so you can tell your customers exactly where their chocolate comes from.
+            Every batch is traceable to the farm and the harvest. We document the full journey
+            so you know exactly where your chocolate comes from — and can prove it to your customers.
           </p>
         </div>
         <div class="value-card animate-in">
           <div class="value-icon">
             <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
           </div>
-          <h3 class="value-title">Fair to Farmers</h3>
+          <h3 class="value-title">Radically Clean</h3>
           <p class="value-text">
-            We pay above market price and invest in post-harvest infrastructure.
-            Processing at origin means more value stays in the communities that grow our cacao.
+            No soy, no artificial flavors, no filler fats. We never add anything strange
+            to our products. What you get is real chocolate — and nothing else.
           </p>
         </div>
       </div>
@@ -1052,11 +1330,14 @@
   <!-- CTA -->
   <section class="cta-section" id="contact">
     <div class="container">
-      <h2 class="section-title">Ready to Taste the Difference?</h2>
-      <p>Request samples, pricing, or a custom product spec. We ship worldwide.</p>
+      <h2 class="section-title">Ready to Work with Real Chocolate?</h2>
+      <p>
+        Whether you need semi-elaborated ingredients, bulk chocolate, or a complete chocolate program
+        for your business — we'd love to talk. Request samples, pricing, or a consultation.
+      </p>
       <form class="cta-form" onsubmit="handleSubmit(event)">
         <input type="email" placeholder="your@email.com" required>
-        <button type="submit">Request Samples</button>
+        <button type="submit">Get Started</button>
       </form>
     </div>
   </section>
@@ -1068,26 +1349,28 @@
         <div class="footer-brand">
           <span class="nav-logo">GOODSIR</span>
           <p class="footer-tagline">
-            Better Chocolate for Everyone. Premium semi-elaborated cacao products
-            from Colombian agroforestry.
+            Better Chocolate for Everyone. Premium cocoa products from Colombian agroforestry.
+            Fine &amp; Fair Certified — zero slavery, deforestation, and child labor.
           </p>
         </div>
         <div class="footer-col">
           <h4>Products</h4>
           <ul>
-            <li><a href="#products">Couverture</a></li>
+            <li><a href="#bars">Chocolate Bars</a></li>
+            <li><a href="#products">Cocoa Liquor</a></li>
+            <li><a href="#products">Cocoa Butter</a></li>
+            <li><a href="#products">Cocoa Powder</a></li>
             <li><a href="#products">Cacao Nibs</a></li>
-            <li><a href="#products">Cacao Powder</a></li>
-            <li><a href="#products">Cacao Butter</a></li>
-            <li><a href="#products">Cacao Liquor</a></li>
+            <li><a href="#products">Bulk Chocolate</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Company</h4>
+          <h4>Services</h4>
           <ul>
-            <li><a href="#about">Our Story</a></li>
+            <li><a href="#program">Chocolate Programs</a></li>
+            <li><a href="#program">Equipment &amp; Training</a></li>
+            <li><a href="#about">Our Mission</a></li>
             <li><a href="#values">Why Goodsir</a></li>
-            <li><a href="#contact">Contact</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -1107,7 +1390,7 @@
   </footer>
 
   <script>
-    // Mobile nav toggle
+    // Mobile nav
     document.getElementById('navToggle').addEventListener('click', () => {
       document.getElementById('navLinks').classList.toggle('active');
     });
@@ -1134,7 +1417,7 @@
       btn.style.color = 'var(--burgundy)';
       input.value = '';
       setTimeout(() => {
-        btn.textContent = 'Request Samples';
+        btn.textContent = 'Get Started';
         btn.style.background = '';
         btn.style.color = '';
       }, 3000);
