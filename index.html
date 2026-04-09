@@ -79,10 +79,13 @@
     }
 
     .nav-logo {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.6rem;
-      color: var(--cream);
-      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-logo-img {
+      height: 32px;
+      width: auto;
     }
 
     .nav-right {
@@ -186,17 +189,30 @@
       opacity: 0.25;
     }
 
+    /* HERO HEADER */
+    .hero-header {
+      text-align: center;
+      padding-top: 2rem;
+      margin-bottom: var(--space-lg);
+    }
+
+    .hero-header-logo {
+      height: 240px;
+      width: auto;
+      margin: 0 auto;
+      display: block;
+    }
+
     .hero .container {
       position: relative;
       z-index: 1;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space-xl);
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      padding-top: 72px;
+      padding-top: 96px;
     }
 
-    .hero-content { max-width: 560px; }
+    .hero-content { max-width: 640px; text-align: center; }
 
     .hero-tagline {
       font-size: 0.95rem;
@@ -221,10 +237,12 @@
       color: var(--cream-dark);
       line-height: 1.85;
       margin-bottom: var(--space-lg);
-      max-width: 500px;
+      max-width: 580px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
-    .hero-cta-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-cta-group { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
 
     .btn {
       display: inline-flex;
@@ -260,7 +278,7 @@
     .btn svg { width: 20px; height: 20px; transition: transform 0.25s; }
     .btn-primary:hover svg { transform: translateX(4px); }
 
-    .hero-visual { display: flex; justify-content: center; align-items: center; }
+    .hero-visual { display: flex; justify-content: center; align-items: center; margin-top: var(--space-lg); }
 
     .hero-bars {
       max-width: 520px;
@@ -569,6 +587,57 @@
       letter-spacing: 0.08em;
     }
 
+    /* BETTER FOR EVERYONE PILLARS */
+    .pillars {
+      background: var(--cream);
+    }
+
+    .pillars .section-label { color: var(--red); }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-md);
+    }
+
+    .pillar-card {
+      background: white;
+      border-radius: 12px;
+      padding: 2.5rem 2rem;
+      border: 1px solid rgba(74, 44, 26, 0.06);
+      transition: all 0.3s;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(74, 44, 26, 0.1);
+    }
+
+    .pillar-icon {
+      width: 48px; height: 48px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .pillar-icon.bg-burgundy { background: var(--burgundy); }
+    .pillar-icon.bg-orange { background: var(--orange); }
+    .pillar-icon.bg-red { background: var(--red); }
+    .pillar-icon.bg-brown { background: var(--brown); }
+
+    .pillar-icon svg { width: 24px; height: 24px; stroke: var(--cream); fill: none; stroke-width: 1.5; }
+
+    .pillar-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      color: var(--text-dark);
+      margin-bottom: 0.75rem;
+    }
+
+    .pillar-text { font-size: 0.95rem; color: var(--text-body); line-height: 1.7; }
+
     /* VALUES */
     .values { background: var(--brown-dark); color: var(--cream); }
     .values .section-label { color: var(--orange); }
@@ -665,7 +734,7 @@
       margin-bottom: var(--space-lg);
     }
 
-    .footer-brand .nav-logo { display: inline-block; margin-bottom: var(--space-sm); font-size: 1.8rem; }
+    .footer-logo-img { height: 40px; width: auto; margin-bottom: var(--space-sm); }
 
     .footer-tagline { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; max-width: 280px; }
 
@@ -696,11 +765,7 @@
 
     /* RESPONSIVE */
     @media (max-width: 1024px) {
-      .hero .container { grid-template-columns: 1fr; text-align: center; }
-      .hero-content { max-width: 100%; }
-      .hero-text { margin: 0 auto var(--space-lg); }
-      .hero-cta-group { justify-content: center; }
-      .hero-visual { margin-top: var(--space-md); }
+      .hero-header-logo { height: 150px; }
       .hero-bars { max-width: 420px; }
       .bars-showcase-inner { grid-template-columns: 1fr; }
       .bars-showcase-image { order: -1; }
@@ -709,6 +774,7 @@
       .program .container { grid-template-columns: 1fr; }
       .purity .container { grid-template-columns: 1fr; }
       .values-grid { grid-template-columns: 1fr; }
+      .pillars-grid { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
     }
 
@@ -748,6 +814,7 @@
     [dir="rtl"] .promise-item { flex-direction: row-reverse; }
     [dir="rtl"] .purity-callout { padding-left: 0; padding-right: 1.5rem; border-left: none; border-right: 3px solid var(--orange); }
     [dir="rtl"] .footer-grid { direction: rtl; }
+    [dir="rtl"] .pillars-grid { direction: rtl; }
     [dir="rtl"] .footer-bottom { flex-direction: row-reverse; }
     [dir="rtl"] .lang-toggle { margin-left: 0; margin-right: var(--space-sm); }
 
@@ -766,7 +833,7 @@
   <!-- NAV -->
   <nav>
     <div class="container">
-      <a href="#" class="nav-logo">GOODSIR</a>
+      <a href="#" class="nav-logo"><img src="logo.svg" alt="Goodsir" class="nav-logo-img"></a>
       <div class="nav-right">
         <ul class="nav-links" id="navLinks">
           <li><a href="#bars" data-i18n="nav_bars">Our Bars</a></li>
@@ -793,9 +860,10 @@
   <!-- HERO -->
   <section class="hero">
     <div class="container">
+      <div class="hero-header">
+        <img src="logo-tagline.svg" alt="Goodsir — Better Chocolate for Everyone" class="hero-header-logo">
+      </div>
       <div class="hero-content">
-        <p class="hero-tagline" data-i18n="hero_tagline">Eat Goodsir</p>
-        <h1 data-i18n="hero_title">Better Chocolate <em>for Everyone</em></h1>
         <p class="hero-text" data-i18n="hero_text">
           Premium chocolate bars, semi-elaborated cocoa products, and turnkey chocolate programs
           for hotels, restaurants, and makers. 100% Colombian cacao. Nothing artificial, ever.
@@ -1147,6 +1215,69 @@
     </div>
   </section>
 
+  <!-- BETTER FOR EVERYONE -->
+  <section class="pillars" id="pillars">
+    <div class="container">
+      <div class="section-header animate-in">
+        <p class="section-label" data-i18n="pillars_label">Better for Everyone</p>
+        <h2 class="section-title" data-i18n="pillars_title">What We Mean by "Better"</h2>
+        <p class="section-subtitle" data-i18n="pillars_subtitle">
+          Better chocolate isn't just about taste. It's a promise that spans the entire chain
+          — from the communities that grow the cacao to the kitchens that transform it.
+        </p>
+      </div>
+      <div class="pillars-grid">
+        <div class="pillar-card animate-in">
+          <div class="pillar-icon bg-burgundy">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3 class="pillar-title" data-i18n="pillar1_title">Better for Producers</h3>
+          <p class="pillar-text" data-i18n="pillar1_text">
+            When processing stays in the country of origin, communities capture more of the value
+            their cacao creates. We invest in local infrastructure, pay premium prices, and build
+            the kind of lasting economic capacity that breaks the cycle of poverty — not just
+            another commodity export.
+          </p>
+        </div>
+        <div class="pillar-card animate-in">
+          <div class="pillar-icon bg-orange">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <h3 class="pillar-title" data-i18n="pillar2_title">Better for Consumers</h3>
+          <p class="pillar-text" data-i18n="pillar2_text">
+            Cacao is one of nature's most complex superfoods — rich in antioxidants, minerals, and
+            flavor compounds that industrial processing strips away. Our minimally processed products
+            let you enjoy chocolate the way it was meant to be: a whole food, not a manufactured one.
+          </p>
+        </div>
+        <div class="pillar-card animate-in">
+          <div class="pillar-icon bg-red">
+            <svg viewBox="0 0 24 24"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M7 10.5c1 3.5 3 5.5 5 5.5s4-2 5-5.5"/><path d="M8 2.5c-1 3-1.5 5.5-.5 8.5"/><path d="M16 2.5c1 3 1.5 5.5.5 8.5"/></svg>
+          </div>
+          <h3 class="pillar-title" data-i18n="pillar3_title">Better for the Planet</h3>
+          <p class="pillar-text" data-i18n="pillar3_text">
+            Every Goodsir product is Fine &amp; Fair Certified, which means premium farmer pay
+            tied to biodiversity-positive agriculture practices. Our cacao grows in agroforestry
+            systems that protect ecosystems, sequester carbon, and restore degraded land — chocolate
+            that heals the soil it grows in.
+          </p>
+        </div>
+        <div class="pillar-card animate-in">
+          <div class="pillar-icon bg-brown">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3 class="pillar-title" data-i18n="pillar4_title">Better for Commercial Kitchens</h3>
+          <p class="pillar-text" data-i18n="pillar4_text">
+            Take complete control of your ingredients and offerings. With direct-from-origin
+            semi-elaborated products and turnkey chocolate programs, hotels, restaurants, and
+            makers can build higher-margin menus with full transparency — and a story their
+            customers actually want to hear.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- VALUES -->
   <section class="values" id="values">
     <div class="container">
@@ -1213,7 +1344,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <span class="nav-logo">GOODSIR</span>
+          <img src="logo.svg" alt="Goodsir" class="footer-logo-img">
           <p class="footer-tagline" data-i18n="footer_tagline">
             Better Chocolate for Everyone. Premium cocoa products from Colombian agroforestry.
             Fine &amp; Fair Certified — zero slavery, deforestation, and child labor.
@@ -1269,6 +1400,7 @@
     nav_contact: "Get in Touch",
 
     // Hero
+    hero_motto: "Better Chocolate for Everyone",
     hero_tagline: "Eat Goodsir",
     hero_title: 'Better Chocolate <em>for Everyone</em>',
     hero_text: "Premium chocolate bars, semi-elaborated cocoa products, and turnkey chocolate programs for hotels, restaurants, and makers. 100% Colombian cacao. Nothing artificial, ever. Just real chocolate, the way it was meant to be.",
@@ -1347,6 +1479,19 @@
     about_text2: "Goodsir exists to change that equation. By processing at origin in Colombia, we keep more of the cocoa value chain in the hands of the people and communities who make it possible. Every Goodsir product is Fine &amp; Fair Certified — independently verified to be free of slavery, child labor, and deforestation. We pay fairly, we invest in infrastructure, and we build the kind of local capacity that creates lasting economic opportunity — not just another crop cycle.",
     about_text3: "This is how you eliminate poverty in producer countries. Not with charity, but by building real industries that capture real value — and making sure that value stays home.",
 
+    // Pillars
+    pillars_label: "Better for Everyone",
+    pillars_title: 'What We Mean by "Better"',
+    pillars_subtitle: "Better chocolate isn't just about taste. It's a promise that spans the entire chain — from the communities that grow the cacao to the kitchens that transform it.",
+    pillar1_title: "Better for Producers",
+    pillar1_text: "When processing stays in the country of origin, communities capture more of the value their cacao creates. We invest in local infrastructure, pay premium prices, and build the kind of lasting economic capacity that breaks the cycle of poverty — not just another commodity export.",
+    pillar2_title: "Better for Consumers",
+    pillar2_text: "Cacao is one of nature's most complex superfoods — rich in antioxidants, minerals, and flavor compounds that industrial processing strips away. Our minimally processed products let you enjoy chocolate the way it was meant to be: a whole food, not a manufactured one.",
+    pillar3_title: "Better for the Planet",
+    pillar3_text: "Every Goodsir product is Fine &amp; Fair Certified, which means premium farmer pay tied to biodiversity-positive agriculture practices. Our cacao grows in agroforestry systems that protect ecosystems, sequester carbon, and restore degraded land — chocolate that heals the soil it grows in.",
+    pillar4_title: "Better for Commercial Kitchens",
+    pillar4_text: "Take complete control of your ingredients and offerings. With direct-from-origin semi-elaborated products and turnkey chocolate programs, hotels, restaurants, and makers can build higher-margin menus with full transparency — and a story their customers actually want to hear.",
+
     // Values
     val_label: "Why Goodsir",
     val_title: "Built Different, from the Ground Up",
@@ -1381,6 +1526,7 @@
     nav_mission: "Nuestra Misión",
     nav_contact: "Contacto",
 
+    hero_motto: "Mejor Chocolate para Todos",
     hero_tagline: "Eat Goodsir",
     hero_title: 'Mejor Chocolate <em>para Todos</em>',
     hero_text: "Tabletas de chocolate premium, productos semielaborados de cacao y programas llave en mano de chocolate para hoteles, restaurantes y productores. 100% cacao colombiano. Sin artificiales, nunca. Solo chocolate de verdad, como debe ser.",
@@ -1453,6 +1599,18 @@
     about_text2: "Goodsir existe para cambiar esa ecuación. Al procesar en origen en Colombia, mantenemos más de la cadena de valor del cacao en manos de las personas y comunidades que lo hacen posible. Cada producto Goodsir cuenta con Certificación Fine &amp; Fair — verificación independiente de que está libre de esclavitud, trabajo infantil y deforestación. Pagamos justamente, invertimos en infraestructura y construimos el tipo de capacidad local que crea oportunidades económicas duraderas — no solo otro ciclo de cosecha.",
     about_text3: "Así es como se elimina la pobreza en los países productores. No con caridad, sino construyendo industrias reales que capturan valor real — y asegurándose de que ese valor se quede en casa.",
 
+    pillars_label: "Mejor para Todos",
+    pillars_title: "Qué Significa \"Mejor\"",
+    pillars_subtitle: "Un chocolate mejor no es solo cuestión de sabor. Es una promesa que abarca toda la cadena — desde las comunidades que cultivan el cacao hasta las cocinas que lo transforman.",
+    pillar1_title: "Mejor para los Productores",
+    pillar1_text: "Cuando el procesamiento se queda en el país de origen, las comunidades capturan más del valor que su cacao genera. Invertimos en infraestructura local, pagamos precios premium y construimos capacidad económica duradera que rompe el ciclo de pobreza — no solo otra exportación de materia prima.",
+    pillar2_title: "Mejor para los Consumidores",
+    pillar2_text: "El cacao es uno de los superalimentos más complejos de la naturaleza — rico en antioxidantes, minerales y compuestos de sabor que el procesamiento industrial elimina. Nuestros productos mínimamente procesados te permiten disfrutar el chocolate como debe ser: un alimento completo, no uno manufacturado.",
+    pillar3_title: "Mejor para el Planeta",
+    pillar3_text: "Cada producto Goodsir cuenta con Certificación Fine &amp; Fair, lo que significa una prima para los agricultores vinculada a prácticas agrícolas positivas para la biodiversidad. Nuestro cacao crece en sistemas agroforestales que protegen ecosistemas, secuestran carbono y restauran tierras degradadas.",
+    pillar4_title: "Mejor para Cocinas Comerciales",
+    pillar4_text: "Toma el control total de tus ingredientes y ofertas. Con productos semielaborados directos del origen y programas de chocolate llave en mano, hoteles, restaurantes y productores pueden construir menús con mayor margen, total transparencia y una historia que sus clientes quieren escuchar.",
+
     val_label: "Por Qué Goodsir",
     val_title: "Diferente Desde la Raíz",
     val_subtitle: "Cada decisión que tomamos — del origen al envío — está diseñada para producir mejor chocolate mientras construimos una industria mejor.",
@@ -1484,6 +1642,7 @@
     nav_mission: "Notre Mission",
     nav_contact: "Nous Contacter",
 
+    hero_motto: "Du Meilleur Chocolat pour Tous",
     hero_tagline: "Eat Goodsir",
     hero_title: 'Du Meilleur Chocolat <em>pour Tous</em>',
     hero_text: "Tablettes de chocolat premium, produits semi-élaborés de cacao et programmes chocolat clé en main pour hôtels, restaurants et artisans. 100% cacao colombien. Jamais d'artificiel. Du vrai chocolat, comme il se doit.",
@@ -1556,6 +1715,18 @@
     about_text2: "Goodsir existe pour changer cette équation. En transformant à l'origine en Colombie, nous maintenons plus de la chaîne de valeur du cacao entre les mains des personnes et des communautés qui le rendent possible. Chaque produit Goodsir est Certifié Fine &amp; Fair — vérifié de manière indépendante comme exempt d'esclavage, de travail des enfants et de déforestation. Nous payons équitablement, investissons dans les infrastructures et construisons le type de capacité locale qui crée des opportunités économiques durables — pas juste un nouveau cycle de récolte.",
     about_text3: "C'est ainsi que l'on élimine la pauvreté dans les pays producteurs. Pas par la charité, mais en construisant de vraies industries qui captent une vraie valeur — et en s'assurant que cette valeur reste sur place.",
 
+    pillars_label: "Meilleur pour Tous",
+    pillars_title: "Ce Que \"Meilleur\" Signifie",
+    pillars_subtitle: "Un meilleur chocolat, ce n'est pas qu'une question de goût. C'est une promesse qui couvre toute la chaîne — des communautés qui cultivent le cacao aux cuisines qui le transforment.",
+    pillar1_title: "Meilleur pour les Producteurs",
+    pillar1_text: "Quand la transformation reste dans le pays d'origine, les communautés captent plus de la valeur que leur cacao génère. Nous investissons dans les infrastructures locales, payons des prix premium et construisons une capacité économique durable qui brise le cycle de la pauvreté.",
+    pillar2_title: "Meilleur pour les Consommateurs",
+    pillar2_text: "Le cacao est l'un des superaliments les plus complexes de la nature — riche en antioxydants, minéraux et composés aromatiques que la transformation industrielle élimine. Nos produits peu transformés vous permettent de savourer le chocolat tel qu'il devrait être : un aliment complet, pas un produit manufacturé.",
+    pillar3_title: "Meilleur pour la Planète",
+    pillar3_text: "Chaque produit Goodsir est Certifié Fine &amp; Fair, ce qui signifie une prime pour les agriculteurs liée à des pratiques agricoles positives pour la biodiversité. Notre cacao pousse dans des systèmes agroforestiers qui protègent les écosystèmes, séquestrent le carbone et restaurent les terres dégradées.",
+    pillar4_title: "Meilleur pour les Cuisines Professionnelles",
+    pillar4_text: "Prenez le contrôle total de vos ingrédients et de vos offres. Avec des produits semi-élaborés directement de l'origine et des programmes chocolat clé en main, hôtels, restaurants et artisans peuvent construire des menus à plus forte marge avec une transparence totale.",
+
     val_label: "Pourquoi Goodsir",
     val_title: "Différent Depuis la Racine",
     val_subtitle: "Chaque décision que nous prenons — de l'approvisionnement à l'expédition — est conçue pour produire un meilleur chocolat tout en construisant une meilleure industrie.",
@@ -1587,6 +1758,7 @@
     nav_mission: "私たちの使命",
     nav_contact: "お問い合わせ",
 
+    hero_motto: "すべての人により良いチョコレートを",
     hero_tagline: "Eat Goodsir",
     hero_title: 'すべての人に <em>より良いチョコレートを</em>',
     hero_text: "プレミアムチョコレートバー、半加工カカオ製品、そしてホテル・レストラン・メーカー向けのターンキーチョコレートプログラム。100%コロンビア産カカオ。人工的なものは一切不使用。本物のチョコレート、あるべき姿のままに。",
@@ -1659,6 +1831,18 @@
     about_text2: "Goodsirはその方程式を変えるために存在します。コロンビアの産地で加工することで、カカオのバリューチェーンのより多くの部分を、それを可能にする人々とコミュニティの手に残します。すべてのGoodsir製品はFine &amp; Fair認証取得済み — 奴隷労働、児童労働、森林破壊がないことを独立して検証。公正に支払い、インフラに投資し、持続的な経済的機会を創出する地域能力を構築します — 単なる次の収穫サイクルではなく。",
     about_text3: "これが生産国の貧困を撲滅する方法です。慈善ではなく、本当の価値を獲得する本当の産業を構築すること — そしてその価値が現地に留まるようにすること。",
 
+    pillars_label: "すべての人のために",
+    pillars_title: "「より良い」の意味",
+    pillars_subtitle: "より良いチョコレートは味だけの話ではありません。カカオを育てるコミュニティから、それを変える厨房まで、チェーン全体にわたる約束です。",
+    pillar1_title: "生産者のために",
+    pillar1_text: "加工が原産国に留まることで、コミュニティはカカオが生み出す価値のより多くを手にします。地域インフラに投資し、プレミアム価格を支払い、貧困のサイクルを断ち切る持続的な経済力を構築します。",
+    pillar2_title: "消費者のために",
+    pillar2_text: "カカオは自然界で最も複雑なスーパーフードの一つです — 抗酸化物質、ミネラル、風味化合物が豊富ですが、工業的加工はそれらを取り除きます。最小限の加工で、チョコレート本来の姿を楽しめます。",
+    pillar3_title: "地球のために",
+    pillar3_text: "すべてのGoodsir製品はFine &amp; Fair認証取得済み。生物多様性に貢献する農業実践に連動したプレミアム農家報酬を意味します。私たちのカカオは、生態系を保護し、炭素を固定し、劣化した土地を回復するアグロフォレストリーシステムで育ちます。",
+    pillar4_title: "業務用キッチンのために",
+    pillar4_text: "食材と提供メニューの完全なコントロールを手に入れましょう。産地直送の半加工製品とターンキーチョコレートプログラムにより、ホテル、レストラン、メーカーは完全な透明性と高い利益率のメニューを構築できます。",
+
     val_label: "なぜGoodsirか",
     val_title: "根本から異なる",
     val_subtitle: "私たちのすべての決定 — 調達から出荷まで — より良いチョコレートを生産しながら、より良い産業を構築するために設計されています。",
@@ -1690,6 +1874,7 @@
     nav_mission: "우리의 사명",
     nav_contact: "문의하기",
 
+    hero_motto: "모두를 위한 더 나은 초콜릿",
     hero_tagline: "Eat Goodsir",
     hero_title: '모두를 위한 <em>더 나은 초콜릿</em>',
     hero_text: "프리미엄 초콜릿 바, 반가공 카카오 제품, 호텔·레스토랑·메이커를 위한 턴키 초콜릿 프로그램. 100% 콜롬비아산 카카오. 인공적인 것은 절대 사용하지 않습니다. 진짜 초콜릿, 본래의 모습 그대로.",
@@ -1762,6 +1947,18 @@
     about_text2: "Goodsir는 그 방정식을 바꾸기 위해 존재합니다. 콜롬비아 산지에서 가공함으로써 카카오 가치사슬의 더 많은 부분을 그것을 가능하게 하는 사람들과 커뮤니티의 손에 남깁니다. 모든 Goodsir 제품은 Fine &amp; Fair 인증 — 노예 노동, 아동 노동, 삼림 벌채가 없음을 독립적으로 검증. 공정하게 지불하고, 인프라에 투자하며, 지속적인 경제적 기회를 창출하는 지역 역량을 구축합니다.",
     about_text3: "이것이 생산국의 빈곤을 없애는 방법입니다. 자선이 아니라 진정한 가치를 포착하는 진정한 산업을 구축하고, 그 가치가 현지에 머무르도록 하는 것.",
 
+    pillars_label: "모두를 위해 더 나은",
+    pillars_title: "\"더 나은\"의 의미",
+    pillars_subtitle: "더 나은 초콜릿은 맛만의 문제가 아닙니다. 카카오를 재배하는 커뮤니티부터 그것을 변환하는 주방까지 전체 체인에 걸친 약속입니다.",
+    pillar1_title: "생산자를 위해",
+    pillar1_text: "가공이 원산국에 남으면 커뮤니티는 카카오가 만드는 가치의 더 많은 부분을 차지합니다. 지역 인프라에 투자하고, 프리미엄 가격을 지불하며, 빈곤의 순환을 끊는 지속적인 경제적 역량을 구축합니다.",
+    pillar2_title: "소비자를 위해",
+    pillar2_text: "카카오는 자연에서 가장 복잡한 슈퍼푸드 중 하나입니다 — 항산화제, 미네랄, 풍미 화합물이 풍부하지만 산업적 가공은 이를 제거합니다. 최소한의 가공으로 초콜릿 본연의 모습을 즐길 수 있습니다.",
+    pillar3_title: "지구를 위해",
+    pillar3_text: "모든 Goodsir 제품은 Fine &amp; Fair 인증입니다. 생물다양성에 긍정적인 농업 관행에 연계된 프리미엄 농가 대금을 의미합니다. 우리 카카오는 생태계를 보호하고, 탄소를 격리하며, 황폐화된 토지를 복원하는 농림업 시스템에서 자랍니다.",
+    pillar4_title: "업소용 주방을 위해",
+    pillar4_text: "식재료와 메뉴의 완전한 통제권을 가져보세요. 산지 직송 반가공 제품과 턴키 초콜릿 프로그램으로 호텔, 레스토랑, 메이커는 완전한 투명성과 높은 마진의 메뉴를 구축할 수 있습니다.",
+
     val_label: "왜 Goodsir인가",
     val_title: "근본부터 다르게",
     val_subtitle: "우리가 내리는 모든 결정 — 소싱에서 배송까지 — 더 나은 초콜릿을 생산하면서 더 나은 산업을 구축하도록 설계되었습니다.",
@@ -1793,6 +1990,7 @@
     nav_mission: "مهمّتنا",
     nav_contact: "تواصل معنا",
 
+    hero_motto: "شوكولاتة أفضل للجميع",
     hero_tagline: "Eat Goodsir",
     hero_title: 'شوكولاتة أفضل <em>للجميع</em>',
     hero_text: "ألواح شوكولاتة فاخرة، منتجات كاكاو شبه مصنّعة، وبرامج شوكولاتة متكاملة للفنادق والمطاعم والصنّاع. كاكاو كولومبي 100%. لا شيء صناعي، أبداً. شوكولاتة حقيقية كما يجب أن تكون.",
@@ -1864,6 +2062,18 @@
     about_text1: "صناعة الكاكاو لديها مشكلة هيكلية: الدول المنتجة تزرع الكاكاو، لكن كل القيمة تقريباً — المعالجة والتصنيع والعلامة التجارية والأرباح — تحدث في مكان آخر. المجتمعات التي تزرع شوكولاتة العالم تبقى في الفقر بينما المنتج النهائي يدرّ المليارات في أسواق المستهلكين الأثرياء.",
     about_text2: "Goodsir موجود لتغيير هذه المعادلة. بالمعالجة في المصدر في كولومبيا، نحتفظ بمزيد من سلسلة قيمة الكاكاو في أيدي الناس والمجتمعات التي تجعل ذلك ممكناً. كل منتج من Goodsir حاصل على شهادة Fine &amp; Fair — تحقق مستقل من خلوّه من العبودية وعمالة الأطفال وإزالة الغابات. ندفع بعدالة، نستثمر في البنية التحتية، ونبني القدرة المحلية التي تخلق فرصاً اقتصادية دائمة.",
     about_text3: "هكذا تُزال الفقر في الدول المنتجة. ليس بالصدقة، بل ببناء صناعات حقيقية تلتقط قيمة حقيقية — والتأكد من أن تلك القيمة تبقى في الوطن.",
+
+    pillars_label: "أفضل للجميع",
+    pillars_title: "ماذا نعني بـ\"أفضل\"",
+    pillars_subtitle: "الشوكولاتة الأفضل ليست مسألة طعم فقط. إنها وعد يمتد عبر السلسلة بأكملها — من المجتمعات التي تزرع الكاكاو إلى المطابخ التي تحوّله.",
+    pillar1_title: "أفضل للمنتجين",
+    pillar1_text: "عندما تبقى المعالجة في بلد المنشأ، تحصل المجتمعات على حصة أكبر من القيمة التي يخلقها كاكاوهم. نستثمر في البنية التحتية المحلية وندفع أسعاراً مميزة ونبني قدرة اقتصادية دائمة تكسر دورة الفقر.",
+    pillar2_title: "أفضل للمستهلكين",
+    pillar2_text: "الكاكاو هو أحد أكثر الأطعمة الخارقة تعقيداً في الطبيعة — غني بمضادات الأكسدة والمعادن ومركبات النكهة التي تزيلها المعالجة الصناعية. منتجاتنا المعالجة بالحد الأدنى تتيح لك الاستمتاع بالشوكولاتة كما يجب أن تكون.",
+    pillar3_title: "أفضل للكوكب",
+    pillar3_text: "كل منتج من Goodsir حاصل على شهادة Fine &amp; Fair، مما يعني دفع علاوة للمزارعين مرتبطة بممارسات زراعية إيجابية للتنوع البيولوجي. كاكاونا ينمو في أنظمة حراجية زراعية تحمي النظم البيئية وتحتجز الكربون وتستعيد الأراضي المتدهورة.",
+    pillar4_title: "أفضل للمطابخ التجارية",
+    pillar4_text: "تحكّم كاملاً في مكوّناتك وعروضك. مع منتجات شبه مصنّعة مباشرة من المصدر وبرامج شوكولاتة متكاملة، يمكن للفنادق والمطاعم والصنّاع بناء قوائم طعام بهامش أعلى وشفافية كاملة.",
 
     val_label: "لماذا Goodsir",
     val_title: "مختلف من الجذور",
