@@ -85,10 +85,10 @@
       letter-spacing: 0.04em;
     }
 
-    .nav-center {
+    .nav-right {
       display: flex;
       align-items: center;
-      gap: var(--space-md);
+      gap: var(--space-sm);
     }
 
     .nav-links {
@@ -724,7 +724,7 @@
         gap: var(--space-sm);
       }
       .nav-toggle { display: block; }
-      .lang-toggle { margin-left: 0; margin-right: var(--space-sm); }
+      .lang-toggle { margin-left: 0; flex-wrap: wrap; }
       .product-grid { grid-template-columns: 1fr; }
       .never-list { grid-template-columns: 1fr; }
       .cta-form { flex-direction: column; }
@@ -767,24 +767,26 @@
   <nav>
     <div class="container">
       <a href="#" class="nav-logo">GOODSIR</a>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#bars" data-i18n="nav_bars">Our Bars</a></li>
-        <li><a href="#products" data-i18n="nav_products">Ingredients</a></li>
-        <li><a href="#program" data-i18n="nav_program">Chocolate Programs</a></li>
-        <li><a href="#about" data-i18n="nav_mission">Our Mission</a></li>
-        <li><a href="#contact" class="nav-cta" data-i18n="nav_contact">Get in Touch</a></li>
-      </ul>
-      <div class="lang-toggle" id="langToggle">
-        <button class="lang-btn active" data-lang="en">EN</button>
-        <button class="lang-btn" data-lang="es">ES</button>
-        <button class="lang-btn" data-lang="fr">FR</button>
-        <button class="lang-btn" data-lang="ja">JA</button>
-        <button class="lang-btn" data-lang="ko">KO</button>
-        <button class="lang-btn" data-lang="ar">AR</button>
+      <div class="nav-right">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#bars" data-i18n="nav_bars">Our Bars</a></li>
+          <li><a href="#products" data-i18n="nav_products">Ingredients</a></li>
+          <li><a href="#program" data-i18n="nav_program">Chocolate Programs</a></li>
+          <li><a href="#about" data-i18n="nav_mission">Our Mission</a></li>
+          <li><a href="#contact" class="nav-cta" data-i18n="nav_contact">Get in Touch</a></li>
+        </ul>
+        <div class="lang-toggle" id="langToggle">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="es">ES</button>
+          <button class="lang-btn" data-lang="fr">FR</button>
+          <button class="lang-btn" data-lang="ja">JA</button>
+          <button class="lang-btn" data-lang="ko">KO</button>
+          <button class="lang-btn" data-lang="ar">AR</button>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
       </div>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
     </div>
   </nav>
 
